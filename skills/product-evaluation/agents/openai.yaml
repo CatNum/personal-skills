@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立产品立项评估"
+  short_description: "用 16 个维度评估独立产品，比较机会成本，设计低成本验证并明确取舍"
+  default_prompt: "用 $product-evaluation 评估这个独立产品想法，给出最值得先验证的假设、最小实验和停止条件。"

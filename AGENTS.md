@@ -86,6 +86,12 @@ Usage notes:
 <location>project</location>
 </skill>
 
+<skill>
+<name>product-evaluation</name>
+<description>Use for solo product go/no-go decisions, comparing ideas, testing demand, or reassessing a project against real results and resource limits.</description>
+<location>project</location>
+</skill>
+
 </available_skills>
 <!-- SKILLS_TABLE_END -->
 

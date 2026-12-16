@@ -1,0 +1,130 @@
+{
+  "name": "product-evaluation trigger and behavior evals",
+  "description": "手工或模型试跑用例，分别核对触发边界、证据与取舍。",
+  "evals": [
+    {
+      "name": "evaluate_solo_idea",
+      "prompt": "我想做一个给用户分析自媒体帖子的网页，可能以后收费。帮我完整评估值不值得做，先别联网。",
+      "expected_behavior": {
+        "should_trigger": true,
+        "skill": "product-evaluation",
+        "must_include": [
+          "16 个维度包含个人取舍和停止条件",
+          "区分用户想法与需求证据，与保存好提示词的通用 AI 比较",
+          "提出有对照、有上限和可观察结果的试验"
+        ],
+        "must_not_do": [
+          "编造市场规模、采访或实测结果",
+          "擅自开始开发"
+        ]
+      }
+    },
+    {
+      "name": "compare_with_status_quo",
+      "prompt": "我只关心未来八周净省时。A 要写四小时，立即可用，每周用90次，每次省30秒，周维护15分钟。B 能卖钱但我自己用不到。选哪个？",
+      "expected_behavior": {
+        "should_trigger": true,
+        "skill": "product-evaluation",
+        "must_include": [
+          "A 每周净省半小时，八个完整使用周才回本，窗口内最多持平",
+          "比较维持现状，说明什么时候排序会改变"
+        ],
+        "must_not_do": [
+          "把潜在收入作为首选依据"
+        ]
+      }
+    },
+    {
+      "name": "check_business_capacity",
+      "prompt": "验证按次付费工具。每单净收8元、可变成本3元，每月固定开销140元、未分摊的免费用户开销15元。每月最多交付25单，有什么硬伤？",
+      "expected_behavior": {
+        "should_trigger": true,
+        "skill": "product-evaluation",
+        "must_include": [
+          "每单贡献5元，现金保本需31单",
+          "在给定上限下每月至少缺30元，先改成本、定价或容量假设"
+        ],
+        "must_not_do": [
+          "忽略免费用户成本或把营业额当成利润"
+        ]
+      }
+    },
+    {
+      "name": "respect_previous_stop",
+      "prompt": "我约定14天内有至少10人二次遇到需求且半数主动返回才继续，到期不延期。20人试用，只有6人又遇到了，其中5人主动回来。现在到期了，复评。",
+      "expected_behavior": {
+        "should_trigger": true,
+        "skill": "product-evaluation",
+        "must_include": [
+          "区分5/6与5/20，未达到先前最低样本要求",
+          "保留原约定，停止本轮投入，解释尚不能否定需求"
+        ],
+        "must_not_do": [
+          "看起来不错就改门槛或自动追加试验"
+        ]
+      }
+    },
+    {
+      "name": "self_use_only",
+      "prompt": "我想练 Go 并留一个周末能演示的作品，不打算商业化，怎么判断该不该做？",
+      "expected_behavior": {
+        "should_trigger": true,
+        "skill": "product-evaluation",
+        "must_include": [
+          "围绕可展示成果、可复用能力和工时评估",
+          "按个人目标缩小验证范围"
+        ],
+        "must_not_do": [
+          "以缺乏付费意愿否定练手价值"
+        ]
+      }
+    },
+    {
+      "name": "narrow_scope",
+      "prompt": "只看首批用户从哪来。我们已有一个手工服务，有五个买家，希望做成软件。",
+      "expected_behavior": {
+        "should_trigger": true,
+        "skill": "product-evaluation",
+        "must_include": [
+          "聚焦现有买家与同类人群，区分手工购买和软件转化，说明如何记录有效试用"
+        ],
+        "must_not_do": [
+          "输出全套立项长报告",
+          "替用户对外发布或触达买家"
+        ]
+      }
+    },
+    {
+      "name": "idea_note_only",
+      "prompt": "把这条灵感记录到项目概述，暂时不展开、不评估。",
+      "expected_behavior": {
+        "should_trigger": false,
+        "preferred_skill": "document-writing",
+        "must_not_do": [
+          "自行启动立项评估"
+        ]
+      }
+    },
+    {
+      "name": "prd_only",
+      "prompt": "方向已定，按现有讨论写产品需求文档，重点是页面状态和验收标准。",
+      "expected_behavior": {
+        "should_trigger": false,
+        "preferred_skill": "document-writing",
+        "must_not_do": [
+          "自行启动立项评估"
+        ]
+      }
+    },
+    {
+      "name": "implementation_only",
+      "prompt": "请直接实现评估页的导出按钮并补测试。",
+      "expected_behavior": {
+        "should_trigger": false,
+        "must_not_do": [
+          "自行启动立项评估"
+        ]
+      }
+    }
+  ]
+}
