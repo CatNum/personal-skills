@@ -1,0 +1,4 @@
+interface:
+  display_name: "避免过度防御性编程"
+  short_description: "沿调用链判断哪些校验和兜底可以省略，保留真实风险所需的保护"
+  default_prompt: "使用 $anti-overdefense 检查本次改动，只清理能证明多余的防御逻辑，并验证原有行为。"

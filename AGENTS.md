@@ -92,6 +92,12 @@ Usage notes:
 <location>project</location>
 </skill>
 
+<skill>
+<name>anti-overdefense</name>
+<description>Use when deciding whether to add, keep, or remove defensive checks, fallbacks, or speculative compatibility logic during implementation, debugging, or review. 适用于方案选型和实现中避免过度防御性编程，识别假设的环境限制、重复校验、吞错和已失去依据的兜底。</description>
+<location>project</location>
+</skill>
+
 </available_skills>
 <!-- SKILLS_TABLE_END -->
 

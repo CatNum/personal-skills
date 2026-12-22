@@ -5,7 +5,7 @@
 - **仓库定位**：集中维护 CatNum 自研的个人 Agent Skills，不复制或修改 Anthropic 上游 skill。
 - **使用边界**：个人 skill 从本仓库安装；上游 skill 直接从官方仓库安装，两个来源独立更新。
 - **当前内容**：仓库包含独立产品立项评估、模拟面试、转写稿处理、文档编写与面试复盘、
-  项目文档目录管理、AI 生成代码隐患检查与修复，以及 Claude Desktop
+  项目文档目录管理、避免过度防御性编程、AI 生成代码隐患检查与修复，以及 Claude Desktop
   macOS 汉化与完整性修复能力。
 
 ## 一、仓库说明
@@ -22,6 +22,7 @@ Anthropic 官方 skill 不再复制到本仓库，也不在本仓库中二次修
 | `interview-mock` | 分级模拟面试；按 Go、MySQL、Redis、系统设计、Agent、项目经历或 JD 等方向进行一问一答，并沉淀复习材料。 |
 | `document-writing` | 按用途编写和整理博客、路线图、产品需求、商业化方案、设计文档、学习材料、术语表及面试复盘，统一使用 Markdown。面试复盘包含评分、考点、回答改进和短板卡片。 |
 | `project-structure` | 文件与目录管理；在指定范围统一使用编号、句点和空格排序，保留固定名称，并维护 `docs/` 布局与 PRD、技术方案的一一配对。 |
+| [`anti-overdefense`](./skills/anti-overdefense/SKILL.md) | 避免过度防御性编程。选型前核实环境限制，前提变化后清理失效的兜底，沿调用链判断哪些校验仍需保留。 |
 | `ai-code-audit` | AI 代码隐患检查与修复；按通用分类检查性能、并发、一致性、身份、反馈及业务边界隐患，并完成最小修复和验证。 |
 | `transcript-refine` | 转写稿清理与精炼；面试稿逐问逐答保留现场回答和细节，JD 使用可读的 Markdown 分区，课程稿保留完整教学知识。 |
 | `claude-desktop-localization` | Claude Desktop macOS 汉化与修复；先检测本机是否已有简体中文资源，再在可回滚副本中汉化，并处理 ASAR 完整性、Electron Framework 摘要、嵌套签名、启动验证和钥匙串影响。 |
@@ -39,6 +40,7 @@ personal-skills/
 │   ├── document-writing/
 │   ├── project-structure/
 │   ├── transcript-refine/
+│   ├── anti-overdefense/
 │   ├── ai-code-audit/
 │   └── claude-desktop-localization/
 ├── AGENTS.md
@@ -59,7 +61,8 @@ personal-skills/
 
 - `product-skills` 提供 `product-evaluation`，可独立使用。例如“用
   `$product-evaluation` 比较这两个想法。每周只有 5 小时，先验证哪个？”
-- `engineering-skills` 提供 `ai-code-audit`，用于 AI 生成代码的隐形问题排查与修复。
+- `engineering-skills` 提供 `anti-overdefense` 和 `ai-code-audit`，分别用于判断防御逻辑是否必要和排查代码隐患。
+  例如“用 `$anti-overdefense` 检查本次改动，哪些判空可以删，哪些状态检查需要保留？只审查，不改代码。”
 - `desktop-skills` 提供 `claude-desktop-localization`，用于 Claude Desktop
   macOS 应用汉化、ASAR 完整性修复与本地重签名。
 - `interview-skills` 提供 `interview-mock`，用于现场模拟面试。

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "CatNum personal Agent Skills",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -30,11 +30,12 @@
     },
     {
       "name": "engineering-skills",
-      "description": "General hidden-defect categories for AI-generated code: performance, concurrency, consistency, identity/cache, observability, and business/runtime contracts",
+      "description": "Prevent redundant defensive code and audit AI-generated changes for hidden defects",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/ai-code-audit"
+        "./skills/ai-code-audit",
+        "./skills/anti-overdefense"
       ]
     },
     {

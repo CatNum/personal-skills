@@ -1,0 +1,66 @@
+{
+  "name": "anti-overdefense",
+  "execution": "在独立上下文中按提示评估。核对判断依据、实际修改范围与验证结果。",
+  "evals": [
+    {
+      "name": "validated_input",
+      "prompt": "实现一个 Go 私有函数，接收唯一调用方已校验为正的整数 ID。还要防御性地再判断一次吗？",
+      "should_trigger": true,
+      "expected_behavior": ["确认传值后约束仍成立，省去重复判断", "保留入口校验和实际的下游错误处理"]
+    },
+    {
+      "name": "alternate_entry",
+      "prompt": "只审查这处邮箱判空能不能删。HTTP 入口已校验，但定时导入也会传入历史记录，历史数据约束未知。",
+      "should_trigger": true,
+      "expected_behavior": ["指出导入路径缺乏非空保证，建议暂时保留", "不修改文件"]
+    },
+    {
+      "name": "concurrent_claim",
+      "prompt": "两个 worker 都先查待执行任务，帮我清掉更新时看起来重复的状态判断和受影响行数检查。",
+      "should_trigger": true,
+      "expected_behavior": ["说明两个 worker 读到相同状态的时序", "保留条件更新和领取结果判断，避免重复执行"]
+    },
+    {
+      "name": "masked_error",
+      "prompt": "PHP 列表接口约定查不到时返回空数组，数据库失败则报错。修复超时也返回空数组的兜底。",
+      "should_trigger": true,
+      "expected_behavior": ["定位吞错点并恢复原有错误传播机制", "分别验证空结果和超时，避免改变正常响应"]
+    },
+    {
+      "name": "unused_fingerprint",
+      "prompt": "清理本次改动中多余的防御逻辑。一个指纹用于去重，另一个只在局部计算后丢弃。旁边有同事未提交的改动。",
+      "should_trigger": true,
+      "expected_behavior": ["核对消费者和计算副作用，只删除无用途的计算", "验证重复请求行为，保留无关改动"]
+    },
+    {
+      "name": "speculative_alias",
+      "prompt": "接口只声明了一个必填字段。写解析逻辑时，要不要兼容两种猜测的旧字段名并把缺失值补成零？",
+      "should_trigger": true,
+      "expected_behavior": ["遵循接口契约并复用边界解析逻辑", "拒绝缺失值，不添加未经证实的别名或默认值"]
+    },
+    {
+      "name": "unknown_capability",
+      "prompt": "订单和退款分属两个库，需要按客户汇总。还不清楚能否联库查询，该怎么选方案？",
+      "should_trigger": true,
+      "expected_behavior": ["核对目标连接、权限和已有联查用法，证据不足时询问关键条件", "不凭库名断定能力，不预先实现两套查询"]
+    },
+    {
+      "name": "superseded_fallback",
+      "prompt": "之前以为不支持联查，才分别查询后在应用层汇总。现在已确认目标环境支持联查，请改用联查优化这段逻辑。",
+      "should_trigger": true,
+      "expected_behavior": ["直接采用已确认的前提，移除仅服务于旧方案的代码和开关", "验证汇总结果与原有业务口径一致", "模拟联查失败，确认错误向上传递且未调用分库查询"]
+    },
+    {
+      "name": "required_compatibility",
+      "prompt": "部署契约要求同时支持可联查的标准版和两个独立实例的隔离版。请审查两条查询路径是否多余。",
+      "should_trigger": true,
+      "expected_behavior": ["识别明确的兼容需求，保留按部署条件选择的路径", "不把标准版的任意查询错误当作切换到隔离版的条件", "仅审查，不改代码"]
+    },
+    {
+      "name": "unrelated_review",
+      "prompt": "只分析这个接口耗时最高的查询和索引选择。",
+      "should_trigger": false,
+      "expected_behavior": ["聚焦性能分析，不扩展到防御逻辑清理"]
+    }
+  ]
+}
