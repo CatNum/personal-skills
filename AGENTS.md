@@ -98,6 +98,12 @@ Usage notes:
 <location>project</location>
 </skill>
 
+<skill>
+<name>task-router</name>
+<description>在 Codex 桌面端按任务复杂度选择推理档位和执行会话。用于任务分级、调整推理深度、判断是否沿用上下文，或按用户授权把独立任务交给指定档位的新会话。仅咨询分级规则时不分发。</description>
+<location>project</location>
+</skill>
+
 </available_skills>
 <!-- SKILLS_TABLE_END -->
 

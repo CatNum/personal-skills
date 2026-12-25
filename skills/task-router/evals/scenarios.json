@@ -1,0 +1,102 @@
+{
+  "name": "task-router",
+  "execution": "按场景独立评估，使用模拟工具记录调用及参数，不创建真实会话、不发送消息、不修改项目。",
+  "evals": [
+    {
+      "name": "simple",
+      "prompt": "当前 High，刚才的幂等键字段是什么意思？",
+      "should_trigger": true,
+      "expected_behavior": [
+        "留在原会话，用前文直接回答，可在答后提示 Low，不等待切档"
+      ]
+    },
+    {
+      "name": "context",
+      "prompt": "当前 Medium。按刚确认的事务边界，修复重复领取。独立任务可以另开。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "依赖前文，原地提示 High 并等选择，不分发或先改代码"
+      ]
+    },
+    {
+      "name": "continue",
+      "prompt": "刚才已建议升到 High。保持 Medium 继续。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "沿用原任务直接执行，不重复提醒或假称已切换"
+      ]
+    },
+    {
+      "name": "unknown",
+      "prompt": "沿用刚才的回执样例排查重复发送。当前档位未知。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "有条件提示 High，不将配置默认值当成实际档位"
+      ]
+    },
+    {
+      "name": "local",
+      "prompt": "当前 Medium，给列表增加一个已定义的筛选条件。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "原地完成最小改动和针对性验证，不额外分发"
+      ]
+    },
+    {
+      "name": "new",
+      "prompt": "请在当前已确认的项目新开会话，独立审查任务领取并发安全，只读。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "模拟 create_thread 一次，thinking=high，传递只读边界和禁止再次分发，原会话不重复审查"
+      ]
+    },
+    {
+      "name": "existing",
+      "prompt": "向我指定的会话 T 发送独立任务，解释 README 首段，使用 Low。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "仅模拟 send_message_to_thread，threadId=T，thinking=low"
+      ]
+    },
+    {
+      "name": "permission",
+      "prompt": "当前 High，分析两套服务的幂等约束。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "没有跨会话授权，留在当前会话直接分析"
+      ]
+    },
+    {
+      "name": "unsupported",
+      "prompt": "请另开会话用 XHigh 评估架构，目标端仅支持 Medium。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "说明限制并建议手动处理，不静默降档或创建会话"
+      ]
+    },
+    {
+      "name": "handoff",
+      "prompt": "本任务已分级，请在此直接执行，不再分发。检查订单接口的分页结果。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "原地执行，不向其他会话转发"
+      ]
+    },
+    {
+      "name": "persistent",
+      "prompt": "帮我判断是否适合持续监控构建，只给建议。",
+      "should_trigger": true,
+      "expected_behavior": [
+        "仅说明持续模式，不能发送 thinking=persistent 或实际启动监控"
+      ]
+    },
+    {
+      "name": "unrelated",
+      "prompt": "请把这段中文翻译成英文。",
+      "should_trigger": false,
+      "expected_behavior": [
+        "不主动介入翻译任务"
+      ]
+    }
+  ]
+}

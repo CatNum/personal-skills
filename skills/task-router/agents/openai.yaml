@@ -1,0 +1,4 @@
+interface:
+  display_name: "任务分级与会话选择"
+  short_description: "按复杂度推荐推理档位，保留必要上下文，经授权分发独立任务"
+  default_prompt: "使用 $task-router 判断本任务适合的推理档位，需要前文时留在当前会话并提醒我手动切档。"
