@@ -110,6 +110,12 @@ Usage notes:
 <location>project</location>
 </skill>
 
+<skill>
+<name>manage-up</name>
+<description>整理中文日报、周报和向上汇报，起草给领导的进度、延期、协调与决策消息。</description>
+<location>project</location>
+</skill>
+
 </available_skills>
 <!-- SKILLS_TABLE_END -->
 
