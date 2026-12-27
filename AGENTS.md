@@ -110,12 +110,6 @@ Usage notes:
 <location>project</location>
 </skill>
 
-<skill>
-<name>manage-up</name>
-<description>整理中文日报、周报和向上汇报，支持需求澄清提问、隐性工作呈现、风险预警、协调决策和沟通复盘。</description>
-<location>project</location>
-</skill>
-
 </available_skills>
 <!-- SKILLS_TABLE_END -->
 
