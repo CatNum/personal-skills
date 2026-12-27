@@ -112,7 +112,7 @@ Usage notes:
 
 <skill>
 <name>manage-up</name>
-<description>整理中文日报、周报和向上汇报，起草给领导的进度、延期、协调与决策消息。</description>
+<description>整理中文日报、周报和向上汇报，支持需求澄清提问、隐性工作呈现、风险预警、协调决策和沟通复盘。</description>
 <location>project</location>
 </skill>
 

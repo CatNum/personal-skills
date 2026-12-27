@@ -22,7 +22,7 @@ Anthropic 官方 skill 不再复制到本仓库，也不在本仓库中二次修
 | `interview-mock` | 分级模拟面试；按 Go、MySQL、Redis、系统设计、Agent、项目经历或 JD 等方向进行一问一答，并沉淀复习材料。 |
 | `document-writing` | 按用途编写和整理博客、路线图、产品需求、商业化方案、设计文档、学习材料、术语表及面试复盘，统一使用 Markdown。面试复盘包含评分、考点、回答改进和短板卡片。 |
 | `project-structure` | 文件与目录管理；在指定范围统一使用编号、句点和空格排序，保留固定名称，并维护 `docs/` 布局与 PRD、技术方案的一一配对。 |
-| [`manage-up`](./skills/manage-up/SKILL.md) | 整理日报、周报和领导消息，说明交付变化、协调资源或确认优先级。 |
+| [`manage-up`](./skills/manage-up/SKILL.md) | 准备需求澄清问题，整理日报、周报和领导消息，呈现隐性工作、预警交付风险并复盘沟通。 |
 | [`task-handoff`](./skills/task-handoff/SKILL.md) | 整理待办，区分需要人决策和 AI 可独立执行的工作，按用户本次离席交代的范围开发和自测，待用户验收通过后归档。 |
 | [`task-router`](./skills/task-router/SKILL.md) | 按任务复杂度推荐推理档位。依赖前文时留在原会话提示手动调档，独立任务经明确授权可交给指定档位的会话。 |
 | [`anti-overdefense`](./skills/anti-overdefense/SKILL.md) | 避免过度防御性编程。选型前核实环境限制，前提变化后清理失效的兜底，沿调用链判断哪些校验仍需保留。 |
