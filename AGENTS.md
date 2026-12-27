@@ -104,6 +104,12 @@ Usage notes:
 <location>project</location>
 </skill>
 
+<skill>
+<name>task-handoff</name>
+<description>整理全局待办，区分待决策和已确认任务。仅当用户主动说明本次不在场并明确交代要执行的工作时，启动离席执行。用户返回后由其验收。普通单项开发、只问难度或模型选择时不触发。</description>
+<location>project</location>
+</skill>
+
 </available_skills>
 <!-- SKILLS_TABLE_END -->
 

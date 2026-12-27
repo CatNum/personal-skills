@@ -1,0 +1,4 @@
+interface:
+  display_name: "人机任务交接"
+  short_description: "整理全局待办，按你本次离席交代的范围开发和自测，回来后由你验收"
+  default_prompt: "用 $task-handoff 整理待办，告诉我哪些需要我决定，哪些已经可以交给 AI。"

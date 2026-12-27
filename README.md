@@ -5,7 +5,7 @@
 - **仓库定位**：集中维护 CatNum 自研的个人 Agent Skills，不复制或修改 Anthropic 上游 skill。
 - **使用边界**：个人 skill 从本仓库安装；上游 skill 直接从官方仓库安装，两个来源独立更新。
 - **当前内容**：仓库包含独立产品立项评估、模拟面试、转写稿处理、文档编写与面试复盘、
-  Codex 任务分级与会话选择、项目文档目录管理、避免过度防御性编程、AI 生成代码隐患检查与修复，以及 Claude Desktop
+  Codex 任务分级与会话选择、人机任务交接、项目文档目录管理、避免过度防御性编程、AI 生成代码隐患检查与修复，以及 Claude Desktop
   macOS 汉化与完整性修复能力。
 
 ## 一、仓库说明
@@ -22,6 +22,7 @@ Anthropic 官方 skill 不再复制到本仓库，也不在本仓库中二次修
 | `interview-mock` | 分级模拟面试；按 Go、MySQL、Redis、系统设计、Agent、项目经历或 JD 等方向进行一问一答，并沉淀复习材料。 |
 | `document-writing` | 按用途编写和整理博客、路线图、产品需求、商业化方案、设计文档、学习材料、术语表及面试复盘，统一使用 Markdown。面试复盘包含评分、考点、回答改进和短板卡片。 |
 | `project-structure` | 文件与目录管理；在指定范围统一使用编号、句点和空格排序，保留固定名称，并维护 `docs/` 布局与 PRD、技术方案的一一配对。 |
+| [`task-handoff`](./skills/task-handoff/SKILL.md) | 整理待办，区分需要人决策和 AI 可独立执行的工作，按用户本次离席交代的范围开发和自测，待用户验收通过后归档。 |
 | [`task-router`](./skills/task-router/SKILL.md) | 按任务复杂度推荐推理档位。依赖前文时留在原会话提示手动调档，独立任务经明确授权可交给指定档位的会话。 |
 | [`anti-overdefense`](./skills/anti-overdefense/SKILL.md) | 避免过度防御性编程。选型前核实环境限制，前提变化后清理失效的兜底，沿调用链判断哪些校验仍需保留。 |
 | `ai-code-audit` | AI 代码隐患检查与修复；按通用分类检查性能、并发、一致性、身份、反馈及业务边界隐患，并完成最小修复和验证。 |
@@ -41,6 +42,7 @@ personal-skills/
 │   ├── document-writing/
 │   ├── project-structure/
 │   ├── transcript-refine/
+│   ├── task-handoff/
 │   ├── task-router/
 │   ├── anti-overdefense/
 │   ├── ai-code-audit/
